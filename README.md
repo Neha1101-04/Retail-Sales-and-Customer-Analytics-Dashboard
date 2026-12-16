@@ -31,7 +31,6 @@ An end-to-end analytics project: a relational MySQL database is cleaned and quer
 ![Executive Overview](docs/dashboard_page1.png)
 ![Profit and Discount Analysis](docs/dashboard_page2.png)
 -->
-*Screenshots of the Power BI dashboard go here.*
 
 **Design mockups** (drawn in Python from this project's real numbers to show the intended layout; these are *not* Power BI output):
 
