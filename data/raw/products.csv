@@ -1,0 +1,33 @@
+product_id,category,sub_category,product_name,unit_price,unit_cost
+P001,Technology,Phones,Smartphone Pro,42000,32760.0
+P002,Technology,Phones,Smartphone Lite,16000,12800.0
+P003,Technology,Phones,Wireless Earbuds,3500,1925.0
+P004,Technology,Laptops,Laptop Ultrabook,78000,65520.0
+P005,Technology,Laptops,Laptop Everyday,45000,36900.0
+P006,Technology,Accessories,Mechanical Keyboard,4200,2436.0
+P007,Technology,Accessories,Wireless Mouse,1400,700.0
+P008,Technology,Accessories,USB-C Hub,2200,1144.0
+P009,Technology,Accessories,Power Bank 20000mAh,2000,1100.0
+P010,Technology,Monitors,27-inch 4K Monitor,28000,22400.0
+P011,Furniture,Chairs,Ergonomic Office Chair,14500,10730.0
+P012,Furniture,Chairs,Executive Chair,22000,16720.0
+P013,Furniture,Tables,Standing Desk,26000,20540.0
+P014,Furniture,Tables,Conference Table,38000,31540.0
+P015,Furniture,Tables,Compact Study Table,7800,5616.0
+P016,Furniture,Storage,Bookcase,9500,6935.0
+P017,Furniture,Storage,Filing Cabinet,8200,6068.0
+P018,Furniture,Furnishings,Desk Lamp,1800,990.0
+P019,Furniture,Furnishings,Wall Clock,900,450.0
+P020,Furniture,Furnishings,Floor Rug,4500,2700.0
+P021,Office Supplies,Paper,A4 Paper Ream (500),380,235.6
+P022,Office Supplies,Paper,Premium Notebook Set,650,312.0
+P023,Office Supplies,Paper,Sticky Notes Pack,220,99.0
+P024,Office Supplies,Binders,Ring Binder,260,135.2
+P025,Office Supplies,Binders,Presentation Folder Set,540,270.0
+P026,Office Supplies,Art,Marker Set,480,225.6
+P027,Office Supplies,Art,Highlighter Pack,320,147.2
+P028,Office Supplies,Appliances,Paper Shredder,6500,4550.0
+P029,Office Supplies,Appliances,Laminator,3200,2112.0
+P030,Office Supplies,Appliances,Label Printer,5400,3672.0
+P031,Office Supplies,Storage,Desk Organizer,700,350.0
+P032,Office Supplies,Storage,Stackable Tray Set,950,503.5

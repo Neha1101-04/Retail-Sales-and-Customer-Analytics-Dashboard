@@ -1,0 +1,128 @@
+// =====================================================================
+// measures.dax  -  everything you paste into Power BI Desktop
+// Model:  fact_sales (many)  -->  dim_customer, dim_product, dim_date (one)
+// Create each item with:  Modeling > New table / New column / New measure
+// Tip: create a blank table called "_Measures" (Home > Enter Data) and store all measures there.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 1. CALENDAR TABLE  (Modeling > New table)
+//    After creating: Table tools > "Mark as date table" > choose [Date].
+//    Then select "Month" column > Column tools > Sort by column > "Month No".
+// ---------------------------------------------------------------------
+dim_date =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+    "Year",       YEAR ( [Date] ),
+    "Quarter",    "Q" & QUARTER ( [Date] ),
+    "Month No",   MONTH ( [Date] ),
+    "Month",      FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" )
+)
+
+
+// ---------------------------------------------------------------------
+// 2. CALCULATED COLUMN on fact_sales  (Modeling > New column)
+//    Same bands as SQL Q8 and the Excel Data!O column.
+// ---------------------------------------------------------------------
+Discount Band =
+SWITCH (
+    TRUE (),
+    fact_sales[discount] = 0,    "0% (no discount)",
+    fact_sales[discount] <= 0.1, "5-10%",
+    fact_sales[discount] <= 0.2, "15-20%",
+    "25%+"
+)
+
+// helps sort the bands in the right order (Sort by column on [Discount Band])
+Discount Band Sort =
+SWITCH (
+    TRUE (),
+    fact_sales[discount] = 0,    1,
+    fact_sales[discount] <= 0.1, 2,
+    fact_sales[discount] <= 0.2, 3,
+    4
+)
+
+
+// ---------------------------------------------------------------------
+// 3. CORE MEASURES
+// ---------------------------------------------------------------------
+Total Sales   = SUM ( fact_sales[sales] )
+Total Cost    = SUM ( fact_sales[cost] )
+Total Profit  = SUM ( fact_sales[profit] )
+Units Sold    = SUM ( fact_sales[quantity] )
+
+Profit Margin % = DIVIDE ( [Total Profit], [Total Sales] )
+
+Total Orders    = DISTINCTCOUNT ( fact_sales[order_id] )
+Active Customers = DISTINCTCOUNT ( fact_sales[customer_id] )
+
+Avg Order Value = DIVIDE ( [Total Sales], [Total Orders] )
+
+Avg Discount % = AVERAGE ( fact_sales[discount] )
+
+
+// ---------------------------------------------------------------------
+// 4. TIME INTELLIGENCE  (these need the dim_date relationship + "Mark as date table")
+// ---------------------------------------------------------------------
+Sales LY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+
+Sales YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
+
+Sales YTD = TOTALYTD ( [Total Sales], dim_date[Date] )
+
+Sales Rolling 3M =
+CALCULATE (
+    [Total Sales],
+    DATESINPERIOD ( dim_date[Date], MAX ( dim_date[Date] ), -3, MONTH )
+)
+
+
+// ---------------------------------------------------------------------
+// 5. CONTEXT-MODIFYING MEASURES (ALL, RANKX, share of total)
+// ---------------------------------------------------------------------
+Sales % of Total =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALL ( dim_product ) )
+)
+
+// Use in a product table visual; ranks within whatever filters (year, region...) are applied
+Product Sales Rank =
+RANKX ( ALL ( dim_product[product_name] ), [Total Sales], , DESC, DENSE )
+
+// Share of sales within the selected category (used for the sub-category chart tooltips)
+Sales % of Category =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], ALLEXCEPT ( dim_product, dim_product[category] ) )
+)
+
+
+// ---------------------------------------------------------------------
+// 6. CUSTOMER MEASURES
+// ---------------------------------------------------------------------
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_sales[customer_id] ),
+        CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ) ) > 1
+    )
+)
+
+Repeat Customer % = DIVIDE ( [Repeat Customers], [Active Customers] )
+
+
+// ---------------------------------------------------------------------
+// 7. CONDITIONAL-FORMATTING HELPER
+//    Use in: Format > Cell elements > Font color > Format style: Rules/Field value
+// ---------------------------------------------------------------------
+Margin Colour =
+SWITCH (
+    TRUE (),
+    [Profit Margin %] < 0,    "#C00000",   // red: losing money
+    [Profit Margin %] < 0.15, "#ED7D31",   // orange: thin
+    "#70AD47"                               // green: healthy
+)
