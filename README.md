@@ -32,7 +32,7 @@ An end-to-end analytics project: a relational MySQL database is cleaned and quer
 ![Profit and Discount Analysis](docs/dashboard_page2.png)
 -->
 
-**Design mockups** (drawn in Python from this project's real numbers to show the intended layout; these are *not* Power BI output):
+
 
 ![Mockup page 1](docs/mockups/dashboard_mockup_page1.png)
 ![Mockup page 2](docs/mockups/dashboard_mockup_page2.png)
